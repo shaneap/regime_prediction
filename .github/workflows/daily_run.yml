@@ -1,0 +1,36 @@
+name: Daily Market Regime Pipeline
+
+# Trigger: Run every weekday at 21:00 UTC (approx 5 PM EST)
+on:
+  schedule:
+    - cron: '0 21 * * 1-5'
+  # Allow manual trigger button in GitHub UI for testing
+  workflow_dispatch:
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    
+    steps:
+    # 1. Get the code
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    # 2. Create .env file from GitHub Secrets (Security Best Practice)
+    - name: Create .env file
+      run: |
+        echo POSTGRES_USER=${{ secrets.POSTGRES_USER }} >> .env
+        echo POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }} >> .env
+        echo POSTGRES_DB=${{ secrets.POSTGRES_DB }} >> .env
+
+    # 3. Spin up Docker Containers
+    - name: Start Containers
+      run: docker-compose up -d --build
+
+    # 4. Wait for Database to Initialize
+    - name: Wait for DB
+      run: sleep 10
+
+    # 5. Run the Pipeline
+    - name: Run Pipeline Script
+      run: docker-compose run app python src/pipeline.py
