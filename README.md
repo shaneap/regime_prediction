@@ -21,8 +21,8 @@ The system follows a modular ETL (Extract, Transform, Load) & ML architecture:
 
 ```mermaid
 graph LR
-    A[Yahoo Finance / FRED] -->|Ingest Script| B(PostgreSQL Warehouse)
-    B -->|Fetch Returns & Volatility| C[HMM Regime Detector]
-    C -->|Tag Regimes (0/1)| B
-    B -->|Regime + Price Features| D[LSTM Prediction Model]
-    D -->|Forecast| E[Output Logs / Dashboard]
+    A["Yahoo Finance / FRED"] -->|"Ingest Script"| B("PostgreSQL Warehouse")
+    B -->|"Fetch Returns & Volatility"| C["HMM Regime Detector"]
+    C -->|"Tag Regimes (0/1)"| B
+    B -->|"Regime + Price Features"| D["LSTM Prediction Model"]
+    D -->|"Forecast"| E["Output Logs / Dashboard"]
